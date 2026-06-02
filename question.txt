@@ -1,0 +1,31 @@
+Question:
+
+Build a MinMaxScaler class that scales numerical data into the range 0 to 1 using the formula:
+
+X_scaled = (X - Xmin) / (Xmax - Xmin)
+
+Requirements:
+
+1. Create class MinMaxScaler
+
+2. In __init__():
+   - min_val = None
+   - max_val = None
+   - is_fitted = False
+
+3. fit(data):
+   - min_val = min(data)
+   - max_val = max(data)
+   - is_fitted = True
+
+4. transform(data):
+   - if not fitted → raise RuntimeError("Model not fitted")
+   - range_val = max_val - min_val
+   - if range_val == 0 → return data
+   - else scale each value using formula and return list
+
+Execution:
+
+- Create object: my_scaler = MinMaxScaler()
+- Fit on a numeric list
+- Print transformed output
