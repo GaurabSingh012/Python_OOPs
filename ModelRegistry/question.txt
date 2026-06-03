@@ -1,0 +1,36 @@
+Task 1: The Blueprint and Class Variables
+
+Define a class named ModelRegistry.
+Define two Class Variables at the top of the blueprint:
+MAX_MODELS_ALLOWED = 3
+current_active_models = 0
+
+
+Task 2: The Constructor and Instance Variables
+
+Write the __init__(self, model_name: str) method.
+Inside __init__, write a security check: If ModelRegistry.current_active_models is greater than or equal to ModelRegistry.MAX_MODELS_ALLOWED, raise a MemoryError("Server capacity reached. Cannot load more models.")
+If the check passes, assign the model_name argument to an instance variable called self.name.
+Increment the global class variable ModelRegistry.current_active_models by 1.
+
+
+Task 3: The Destructor (__del__)
+
+(New Concept: When an object is deleted from RAM, Python calls __del__)
+Write a method called __del__(self).
+Inside it, decrement the class variable ModelRegistry.current_active_models by 1, and print f"Model {self.name} deleted from RAM."
+
+
+Task 4: Execution & Stress Testing
+
+Outside the class, load three models successfully:
+m1 = ModelRegistry("XGBoost")
+m2 = ModelRegistry("RandomForest")
+m3 = ModelRegistry("SVM")
+Print ModelRegistry.current_active_models. (It should equal 3).
+
+Try to load a fourth model: m4 = ModelRegistry("NeuralNet"). This MUST crash your script with the MemoryError.
+
+To fix the crash, manually delete m3 from memory by using Python's built-in del keyword: del m3.
+
+Now, try to load m4 again. It should succeed.
